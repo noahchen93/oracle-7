@@ -1,0 +1,319 @@
+/* Base Typography */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+}
+
+.font-geist-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    letter-spacing: -0.03em;
+}
+
+/* Navigation Styles */
+.nav-link {
+    position: relative;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1e3a8a;
+    padding-bottom: 2px;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #7c3aed;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #7c3aed;
+    transition: width 0.2s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1e3a8a;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+    background-color: #f3f4f6;
+    color: #7c3aed;
+}
+
+/* Section Styles */
+.section-header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 0.75rem;
+}
+
+.section-line {
+    height: 4px;
+    width: 80px;
+    background: linear-gradient(to right, #dc2626, #1e40af);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* Card Styles */
+.card {
+    background-color: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    transform: translateY(-2px);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e40af;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.75rem;
+}
+
+/* Policy Items */
+.policy-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.policy-tag {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e40af;
+    background-color: #e0e7ff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+}
+
+/* Rival Cards */
+.rival-card {
+    background-color: #f8fafc;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.rival-card:hover {
+    border-color: #cbd5e1;
+    background-color: #f1f5f9;
+}
+
+/* Leader Cards */
+.leader-card {
+    background-color: #f8fafc;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+}
+
+.leader-card h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.relationship-status {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+}
+
+.relationship-status.positive {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.relationship-status.negative {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.relationship-status.complex {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* Impact Items */
+.impact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.impact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.impact-icon.positive {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.impact-icon.negative {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.impact-icon.complex {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.impact-item h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+/* Team Members */
+.team-member {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.team-member:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.team-member h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.team-member .role {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #4b5563;
+}
+
+/* Alliance Items */
+.alliance-item {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.alliance-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Assessment Items */
+.assessment-item {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.assessment-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.assessment-item h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.assessment {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+}
+
+.assessment.positive {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.assessment.negative {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.assessment.mixed {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+/* Media Items */
+.media-item {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.media-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.media-item .media-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+/* Network Button */
+.network-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e40af;
+    background-color: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease;
+}
+
+.network-btn:hover {
+    background-color: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.network-btn.active {
+    background-color: #1e40af;
+    color: white;
+    border-color: #1e40af;
+}

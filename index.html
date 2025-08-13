@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Trump's First Term: A Comprehensive Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/force-graph"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Prevent zooming -->
+    <script>
+        window.addEventListener("wheel", (e)=> {
+            const isPinching = e.ctrlKey
+            if(isPinching) e.preventDefault()
+        }, { passive: false })
+    </script>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <svg id="flag-background" class="w-full h-full opacity-15" preserveAspectRatio="xMidYMid slice"></svg>
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                <div class="w-64 h-64 md:w-80 md:h-80 relative">
+                    <svg id="trump-portrait" class="w-full h-full" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet"></svg>
+                </div>
+                <div class="max-w-3xl">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-red-700 to-blue-800">
+                        Donald J. Trump's First Term
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-medium mb-8 text-gray-700">A Comprehensive Analysis (2017-2021)</h2>
+                    <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+                        Explore the achievements, policies, and impact of the 45th President of the United States during his first term in office.
+                    </p>
+                    <button id="scroll-down" class="mt-8 px-6 py-3 bg-blue-800 text-white rounded-md hover:bg-red-700 transition-colors duration-300 shadow-lg">
+                        Explore Analysis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sticky top-0 bg-white/80 backdrop-blur-md border-b border-gray-200 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-6">
+                    <span class="text-xl font-geist-mono font-semibold text-blue-900">Trump's First Term</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#politics" class="nav-link">Politics</a>
+                    <a href="#economy" class="nav-link">Economy</a>
+                    <a href="#international" class="nav-link">International</a>
+                    <a href="#military" class="nav-link">Military</a>
+                    <a href="#network" class="nav-link">Relationships</a>
+                    <a href="#opinion" class="nav-link">Public Opinion</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden flex items-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#politics" class="mobile-nav-link">Politics</a>
+                <a href="#economy" class="mobile-nav-link">Economy</a>
+                <a href="#international" class="mobile-nav-link">International</a>
+                <a href="#military" class="mobile-nav-link">Military</a>
+                <a href="#network" class="mobile-nav-link">Relationships</a>
+                <a href="#opinion" class="mobile-nav-link">Public Opinion</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- Politics Section -->
+        <section id="politics" class="mb-24">
+            <div class="section-header">
+                <h2 class="section-title">Political Landscape</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-12">
+                <div class="card">
+                    <h3 class="card-title">Government Structure & Key Figures</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-24 shrink-0 font-semibold text-blue-900">President</div>
+                            <div>Donald J. Trump (Jan 20, 2017 - Jan 20, 2021)</div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-24 shrink-0 font-semibold text-blue-900">Vice President</div>
+                            <div>Mike Pence</div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-24 shrink-0 font-semibold text-blue-900">Cabinet</div>
+                            <div>
+                                <ul class="list-disc list-inside space-y-2">
+                                    <li>Mike Pompeo (Secretary of State)</li>
+                                    <li>Steven Mnuchin (Secretary of Treasury)</li>
+                                    <li>Christopher Miller (Acting Secretary of Defense)</li>
+                                    <li>Jeffrey Rosen (Acting Attorney General)</li>
+                                    <li>Wilbur Ross (Secretary of Commerce)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Political Style & Characteristics</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="policy-item">
+                            <span class="policy-tag">"Trumpism"</span>
+                            <p>Right-wing populism, protectionism, and nationalism</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">High Turnover Administration</span>
+                            <p>Frequent cabinet changes and staff replacements</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">Executive Order Governance</span>
+                            <p>Heavy reliance on executive orders to advance policy agenda</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">Impeachment</span>
+                            <p>Impeached by the House in 2019 over the "Ukraine phone call"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card col-span-1 md:col-span-2">
+                    <h3 class="card-title">Major Political Rivals</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                        <div class="rival-card">
+                            <h4 class="text-lg font-semibold mb-2">Hillary Clinton</h4>
+                            <p class="text-gray-600">2016 Election opponent</p>
+                        </div>
+                        <div class="rival-card">
+                            <h4 class="text-lg font-semibold mb-2">Joe Biden</h4>
+                            <p class="text-gray-600">Central to "Ukraine investigation," later 2020 election opponent</p>
+                        </div>
+                        <div class="rival-card">
+                            <h4 class="text-lg font-semibold mb-2">Democratic Congress</h4>
+                            <p class="text-gray-600">Initiated two impeachment proceedings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Economy Section -->
+        <section id="economy" class="mb-24">
+            <div class="section-header">
+                <h2 class="section-title">Economic Achievements</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-12">
+                <div class="card">
+                    <h3 class="card-title">Key Economic Policies</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="policy-item">
+                            <span class="policy-tag">Protectionism</span>
+                            <p>High tariffs on goods from China and other countries</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">Tax Reform</span>
+                            <p>Corporate tax cuts and simplified tax code</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">Deregulation</span>
+                            <p>Reduced restrictions on businesses</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">Manufacturing</span>
+                            <p>Efforts to bring manufacturing back to the US</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Economic Indicators</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-24 shrink-0 font-semibold text-blue-900">GDP Growth</div>
+                            <div>Steady growth (2017-2019), decline in 2020 due to pandemic</div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-24 shrink-0 font-semibold text-blue-900">Unemployment</div>
+                            <div>Declining trend, historic low pre-pandemic, sharp increase after</div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-24 shrink-0 font-semibold text-blue-900">Stock Market</div>
+                            <div>Overall increase in Dow Jones Industrial Average</div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-24 shrink-0 font-semibold text-blue-900">Trade Deficit</div>
+                            <div>Generally expanded despite trade war</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card col-span-1 md:col-span-2">
+                    <h3 class="card-title">Economic Data Visualization</h3>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4">GDP Growth (2017-2021)</h4>
+                            <div class="h-80 w-full">
+                                <canvas id="gdpChart"></canvas>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4">Unemployment Rate (2017-2021)</h4>
+                            <div class="h-80 w-full">
+                                <canvas id="unemploymentChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card col-span-1 md:col-span-2">
+                    <h3 class="card-title">Trade War Impact</h3>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4">US-China Trade Deficit</h4>
+                            <div class="h-80 w-full">
+                                <canvas id="tradeDeficitChart"></canvas>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold mb-4">Dow Jones Industrial Average</h4>
+                            <div class="h-80 w-full">
+                                <canvas id="dowJonesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- International Relations Section -->
+        <section id="international" class="mb-24">
+            <div class="section-header">
+                <h2 class="section-title">International Relations</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-12">
+                <div class="card">
+                    <h3 class="card-title">Major International Strategy</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="policy-item">
+                            <span class="policy-tag">"America First"</span>
+                            <p>Reassessment of global commitments, prioritizing US interests</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">Unilateralism</span>
+                            <p>Withdrawal from multiple international organizations and agreements</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">China Policy</span>
+                            <p>Hard-line approach including trade war and political confrontation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">International Organizations & Agreements Exited</h3>
+                    <div class="mt-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <span class="w-3 h-3 bg-red-600 rounded-full mr-3"></span>
+                                <span>Paris Climate Agreement</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-3 h-3 bg-red-600 rounded-full mr-3"></span>
+                                <span>Iran Nuclear Deal (JCPOA)</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-3 h-3 bg-red-600 rounded-full mr-3"></span>
+                                <span>World Health Organization (WHO)</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-3 h-3 bg-red-600 rounded-full mr-3"></span>
+                                <span>UNESCO</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-3 h-3 bg-red-600 rounded-full mr-3"></span>
+                                <span>UN Human Rights Council</span>
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-3 h-3 bg-red-600 rounded-full mr-3"></span>
+                                <span>Intermediate-Range Nuclear Forces Treaty</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card col-span-1 md:col-span-2">
+                    <h3 class="card-title">Relationships with World Leaders</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                        <div class="leader-card">
+                            <h4>Xi Jinping (China)</h4>
+                            <p class="relationship-status negative">Tense Relations</p>
+                            <p class="mt-2 text-sm">Trade war and political confrontation</p>
+                        </div>
+                        <div class="leader-card">
+                            <h4>Vladimir Putin (Russia)</h4>
+                            <p class="relationship-status complex">Complex Relations</p>
+                            <p class="mt-2 text-sm">Mixed signals and controversies</p>
+                        </div>
+                        <div class="leader-card">
+                            <h4>Angela Merkel (Germany)</h4>
+                            <p class="relationship-status negative">Cool Relations</p>
+                            <p class="mt-2 text-sm">Disagreements on NATO and trade</p>
+                        </div>
+                        <div class="leader-card">
+                            <h4>Boris Johnson (UK)</h4>
+                            <p class="relationship-status positive">Friendly Relations</p>
+                            <p class="mt-2 text-sm">Shared Brexit vision</p>
+                        </div>
+                        <div class="leader-card">
+                            <h4>Emmanuel Macron (France)</h4>
+                            <p class="relationship-status complex">Mixed Relations</p>
+                            <p class="mt-2 text-sm">Initial warmth followed by tensions</p>
+                        </div>
+                        <div class="leader-card">
+                            <h4>Shinzo Abe (Japan)</h4>
+                            <p class="relationship-status positive">Strong Alliance</p>
+                            <p class="mt-2 text-sm">Maintained stable ties</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card col-span-1 md:col-span-2">
+                    <h3 class="card-title">Global Impact</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="impact-item">
+                            <span class="impact-icon negative">−</span>
+                            <div>
+                                <h4>UN Dues Arrears</h4>
+                                <p>Withheld $600M in regular budget contributions and $2B for peacekeeping</p>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-icon negative">−</span>
+                            <div>
+                                <h4>Weakened Multilateral Diplomacy</h4>
+                                <p>Reduced US engagement in traditional diplomatic frameworks</p>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <span class="impact-icon complex">⟳</span>
+                            <div>
+                                <h4>Global Trade Restructuring</h4>
+                                <p>Forced supply chain adjustments and trade relationship recalibrations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Military & Security Section -->
+        <section id="military" class="mb-24">
+            <div class="section-header">
+                <h2 class="section-title">Military & Security</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-12">
+                <div class="card">
+                    <h3 class="card-title">Military Policy</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="policy-item">
+                            <span class="policy-tag">Defense Budget</span>
+                            <p>Increased military spending</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">NATO</span>
+                            <p>Pressured allies to increase defense spending to 2% of GDP</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">Arms Control</span>
+                            <p>Withdrew from Intermediate-Range Nuclear Forces Treaty</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Key Security Issues</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="policy-item">
+                            <span class="policy-tag">North Korea</span>
+                            <p>From tension to leader summit meetings</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">Middle East</span>
+                            <p>Policy shifts, hard line on Iran</p>
+                        </div>
+                        <div class="policy-item">
+                            <span class="policy-tag">ISIS</span>
+                            <p>Continued counter-terrorism operations in Middle East</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card col-span-1 md:col-span-2">
+                    <h3 class="card-title">Military Spending Comparison</h3>
+                    <div class="mt-6">
+                        <div class="h-80 w-full">
+                            <canvas id="militarySpendingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relationship Network Section -->
+        <section id="network" class="mb-24">
+            <div class="section-header">
+                <h2 class="section-title">Trump's Relationship Network</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="card mt-12">
+                <h3 class="card-title">Interactive Relationship Network</h3>
+                <div class="mt-6">
+                    <div class="mb-6 flex flex-wrap gap-4">
+                        <button id="all-network-btn" class="network-btn active">All Connections</button>
+                        <button id="domestic-network-btn" class="network-btn">Domestic Network</button>
+                        <button id="international-network-btn" class="network-btn">International Network</button>
+                    </div>
+                    <div id="network-graph" class="h-[600px] w-full border border-gray-200 rounded-lg"></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-10">
+                <div class="card">
+                    <h3 class="card-title">Core Team & China Policy Key Figures</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="team-member">
+                            <h4>Mike Pompeo</h4>
+                            <p class="role">Former Secretary of State</p>
+                            <p class="mt-2 text-sm">Firm advocate of the "America First" philosophy</p>
+                        </div>
+                        <div class="team-member">
+                            <h4>Robert Lighthizer</h4>
+                            <p class="role">Former US Trade Representative</p>
+                            <p class="mt-2 text-sm">Key architect of China trade policy</p>
+                        </div>
+                        <div class="team-member">
+                            <h4>Steve Yates</h4>
+                            <p class="role">America First Policy Institute's China policy program director</p>
+                            <p class="mt-2 text-sm">Hard-liner on China</p>
+                        </div>
+                        <div class="team-member">
+                            <h4>Elbridge Colby</h4>
+                            <p class="role">Defense official</p>
+                            <p class="mt-2 text-sm">Advocated focusing resources on confronting China</p>
+                        </div>
+                        <div class="team-member">
+                            <h4>Matt Pottinger</h4>
+                            <p class="role">Key figure in China policy</p>
+                            <p class="mt-2 text-sm">Advocated comprehensive containment</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Political Alliances & Support Base</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="alliance-item">
+                            <h4 class="text-lg font-semibold">Republican Party Factions</h4>
+                            <p class="mt-2">Tension between traditional Republicans and Trump faction</p>
+                        </div>
+                        <div class="alliance-item">
+                            <h4 class="text-lg font-semibold">Business Community</h4>
+                            <p class="mt-2">Partial support (tax reform) and partial opposition (trade war)</p>
+                        </div>
+                        <div class="alliance-item">
+                            <h4 class="text-lg font-semibold">Working Class</h4>
+                            <p class="mt-2">Support especially in the "Rust Belt"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Public Opinion Section -->
+        <section id="opinion" class="mb-24">
+            <div class="section-header">
+                <h2 class="section-title">Public Opinion</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mt-12">
+                <div class="card">
+                    <h3 class="card-title">Domestic Approval Rating Changes</h3>
+                    <div class="mt-6">
+                        <div class="h-80 w-full">
+                            <canvas id="approvalRatingChart"></canvas>
+                        </div>
+                        <div class="mt-6 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm">Highest approval:</span>
+                                <span class="font-medium">49% (Early 2017 and Early 2020)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm">Lowest approval:</span>
+                                <span class="font-medium">33% (December 2017)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm">Average approval:</span>
+                                <span class="font-medium">41%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Party Support Differences</h3>
+                    <div class="mt-6">
+                        <div class="h-80 w-full">
+                            <canvas id="partyApprovalChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">International Community Assessment</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="assessment-item">
+                            <h4>European Allies</h4>
+                            <p class="assessment negative">Critical</p>
+                            <p class="mt-2 text-sm">Criticism of unilateralism and protectionism</p>
+                        </div>
+                        <div class="assessment-item">
+                            <h4>Asian Countries</h4>
+                            <p class="assessment negative">Concerned</p>
+                            <p class="mt-2 text-sm">Concerns about high tariffs affecting economic development</p>
+                        </div>
+                        <div class="assessment-item">
+                            <h4>China's Position</h4>
+                            <p class="assessment negative">Hostile</p>
+                            <p class="mt-2 text-sm">Accused US of "unilateral bullying"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Media Assessment</h3>
+                    <div class="mt-6 space-y-4">
+                        <div class="media-item">
+                            <h4 class="media-name">Relationship with Mainstream Media</h4>
+                            <p class="mt-2">Tense relations, called them "fake news" and "enemy of the people"</p>
+                        </div>
+                        <div class="media-item">
+                            <h4 class="media-name">Social Media Usage</h4>
+                            <p class="mt-2">Preferred direct communication with voters through platforms like Twitter</p>
+                        </div>
+                        <div class="media-item">
+                            <h4 class="media-name">Media Approach</h4>
+                            <p class="mt-2">Confrontational stance against media criticizing his policies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card col-span-1 md:col-span-2">
+                    <h3 class="card-title">Supporters vs. Critics</h3>
+                    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div>
+                            <h4 class="text-lg font-semibold text-green-700 mb-4">Supporter Views</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="w-5 h-5 bg-green-100 text-green-700 rounded-full flex items-center justify-center mr-3 mt-0.5">+</span>
+                                    <span>Revitalized economy and promoted manufacturing return</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-5 h-5 bg-green-100 text-green-700 rounded-full flex items-center justify-center mr-3 mt-0.5">+</span>
+                                    <span>Put America's interests first in global affairs</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-5 h-5 bg-green-100 text-green-700 rounded-full flex items-center justify-center mr-3 mt-0.5">+</span>
+                                    <span>Reduced regulations and cut taxes to stimulate business</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-5 h-5 bg-green-100 text-green-700 rounded-full flex items-center justify-center mr-3 mt-0.5">+</span>
+                                    <span>Stood up to China's unfair trade practices</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold text-red-700 mb-4">Critic Views</h4>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="w-5 h-5 bg-red-100 text-red-700 rounded-full flex items-center justify-center mr-3 mt-0.5">−</span>
+                                    <span>Trade policies damaged global economic order</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-5 h-5 bg-red-100 text-red-700 rounded-full flex items-center justify-center mr-3 mt-0.5">−</span>
+                                    <span>Withdrawal from international agreements weakened US global leadership</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-5 h-5 bg-red-100 text-red-700 rounded-full flex items-center justify-center mr-3 mt-0.5">−</span>
+                                    <span>Tariffs increased prices for American consumers</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="w-5 h-5 bg-red-100 text-red-700 rounded-full flex items-center justify-center mr-3 mt-0.5">−</span>
+                                    <span>Economists criticized tariff policies as economically harmful</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section id="conclusion" class="mb-24">
+            <div class="section-header">
+                <h2 class="section-title">Concluding Assessment</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="card mt-12">
+                <p class="leading-relaxed">
+                    Donald Trump's first term was characterized by his unique "Trumpism" political style and "America First" policies, which had profound impacts on both domestic politics and the global order. His economic policies boosted some economic indicators in the short term, but his trade war and tariff policies sparked widespread controversy. On the international front, withdrawing from multiple international organizations and agreements marked a significant shift in US foreign policy. His administration saw frequent personnel changes, with his core team dominated by hardliners on China, posing significant challenges to US-China relations. Public approval ratings showed high partisan polarization, international reception was largely negative, and media relations were tense. Whether supported or opposed, Trump's first term undoubtedly represents a highly controversial and transformative period in US political history.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-semibold mb-4">Trump's First Term: A Comprehensive Analysis</h3>
+                    <p class="text-gray-400">An in-depth look at the achievements and policies of the 45th President's first administration.</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="font-geist-mono text-sm text-gray-400 mb-2">Built with <a href="https://flowith.net" target="_blank" class="text-blue-400 hover:text-blue-300 transition-colors">Flowith Oracle</a>.</p>
+                    <p class="text-xs text-gray-500">All data based on historical records from 2017-2021.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="assets/economic-chart.js"></script>
+    <script src="assets/relationship-network.js"></script>
+</body>
+</html>
